@@ -79,7 +79,7 @@ The function's own comment ("Write even past the \0, to keep existing slack") sh
 
 ![Terminal screenshot: dwgread --version in the r-hunter container shows 0.14.9126_dirty](images/libredwg-json-write-tf-01-env-version.png)
 
-2. Trigger the crash with `dwgread -O JSON -o <out>.json` on the attached crash input (ASAN_OPTIONS as below): the process dies with `heap-buffer-overflow ... READ of size 2 ... in strlen` called from `json_write_TF` (full ASan report shown in the screenshot above, right after the Root Cause section).
+2. Trigger the crash with `dwgread -O JSON -o <out>.json` on the attached crash input (ASAN_OPTIONS as below): the process dies with `heap-buffer-overflow ... READ of size 2 ... in strlen` called from `json_write_TF` .
 
 Verbatim ASan report of that run:
 
@@ -133,7 +133,7 @@ ssh patchHunter docker exec r-hunter env ASAN_OPTIONS=abort_on_error=0:symbolize
 - Expected: libredwg converts the file to JSON and writes exactly `preview_size` bytes of proxy data, or rejects the file with a non-critical error and exits gracefully.
 - Actual: AddressSanitizer heap-buffer-overflow, READ of size 2, in `strlen` called from `json_write_TF` (src/out_json.c:1438) via `dwg_json_PROXY_ENTITY_private` (src/dwg.spec:5848), 0 bytes to the right of the 1-byte region allocated at src/dwg.spec:5836.
 
-### PoC files (attachments, byte-identical to the files used for the screenshots)
+### PoC files 
 
 | File | SHA-256 | Size | Source |
 |---|---|---|---|
