@@ -110,24 +110,6 @@ SUMMARY: AddressSanitizer: heap-buffer-overflow (/lh/libredwg/src/programs/dwgre
 
 ![Terminal screenshot: dwgread -O JSON on negative-control.bin converts cleanly, output ends with SUCCESS](images/libredwg-json-write-tf-03-negative-control.png)
 
-### Commands (as run in the evidence container; ASAN_OPTIONS identical for all runs)
-
-```
-ASAN_OPTIONS=abort_on_error=0:symbolize=1:detect_leaks=0:allocator_may_return_null=1:print_legend=0:malloc_context_size=0
-```
-
-```
-ssh patchHunter docker exec r-hunter /lh/libredwg/src/programs/dwgread --version
-```
-
-```
-ssh patchHunter docker exec r-hunter env ASAN_OPTIONS=abort_on_error=0:symbolize=1:detect_leaks=0:allocator_may_return_null=1:print_legend=0:malloc_context_size=0 /lh/libredwg/src/programs/dwgread -O JSON -o /lh/tmp/lrw_split_json.json /lh/tmp/poc-export4/lrw-strlen/crash-input.bin
-```
-
-```
-ssh patchHunter docker exec r-hunter env ASAN_OPTIONS=abort_on_error=0:symbolize=1:detect_leaks=0:allocator_may_return_null=1:print_legend=0:malloc_context_size=0 /lh/libredwg/src/programs/dwgread -O JSON -o /lh/tmp/lrw_split_json_neg.json /lh/tmp/poc-export4/lrw-strlen/negative-control.bin
-```
-
 ### Expected vs Actual
 
 - Expected: libredwg converts the file to JSON and writes exactly `preview_size` bytes of proxy data, or rejects the file with a non-critical error and exits gracefully.
