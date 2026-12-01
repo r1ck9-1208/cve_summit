@@ -120,8 +120,6 @@ top frames).
 
 `04-negative-control.png` shows `SUCCESS` and `exit=0` for the unmodified `clean.dwg`.
 
-Screenshots were captured on 2026-11-27 in a real terminal (Windows PowerShell → SSH →
-`docker exec -it r-hunter bash`), against the same ASAN build used for the crash. The hostname and `/lh/...` paths in the images are lab-local identifiers, not production infrastructure.
 
 ## Root cause
 
